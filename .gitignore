@@ -1,0 +1,151 @@
+# Created by: Django e-commerce project
+# IDE: PyCharm / VS Code
+
+### Django ###
+*.log
+*.pot
+*.pyc
+__pycache__/
+db.sqlite3
+/media/
+/staticfiles/
+/static_root/
+/collect_static/
+local_settings.py
+
+### Python ###
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+*.so
+*.pyd
+.Python
+env/
+venv/
+.env
+.venv
+ENV/
+env.bak/
+venv.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.hypothesis/
+
+### Virtual Environment ###
+# Виртуальное окружение (названия для разных ОС)
+venv/
+env/
+.venv/
+.env/
+myenv/
+env_for_project/
+
+### Database ###
+# Базы данных (если используешь SQLite или другие)
+*.sqlite3
+*.db
+*.sql
+*.sqlite
+*.db-journal
+
+### Media / User uploaded files ###
+# Папка для загрузки пользовательских изображений (медиа)
+/media/
+/media_root/
+/uploads/
+
+### Static files ###
+# Статика собранная через collectstatic
+/static/
+/staticfiles/
+/static_root/
+/static_collected/
+
+### Celery / Redis ###
+celerybeat.pid
+celerybeat-schedule
+*.pid
+
+### IDE (PyCharm, VS Code, Sublime) ###
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+/.vscode/
+/.idea/workspace.xml
+/.idea/tasks.xml
+/.idea/dataSources.xml
+/.idea/dataSources.local.xml
+/.idea/sqlDataSources.xml
+/.idea/dynamic.xml
+/.idea/misc.xml
+/.idea/deployment.xml
+/.idea/modules.xml
+/.idea/vcs.xml
+/.idea/jsLibraryMappings.xml
+/.idea/dictionaries
+
+### Environment variables ###
+# Файлы с переменными окружения (пароли, ключи API)
+.env
+.env.local
+.env.production
+.env.development
+.env.sample
+.env.example
+secrets.json
+config.env
+
+### Docker (если используешь) ###
+.dockerignore
+docker-compose.override.yml
+Dockerfile-dev
+Dockerfile.prod
+
+### Stripe / Payment keys (для интернет-магазинов) ###
+# Никогда не коммить ключи от платежных систем!
+stripe_keys.py
+payment_secrets.py
+*yandex_kassa*
+*robokassa*
+
+### Celery / Message Broker ###
+celerybeat.pid
+celerybeat-schedule
+*.pid
+
+### Uploads (для продуктов интернет-магазина) ###
+/product_images/
+/product_photos/
+/product_media/
+
+### Testing ###
+.cache
+.pytest_cache/
+.tox/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+
+### Translations ###
+*.mo
+*.po.new
+
+### Logs ###
+logs/
+*.log

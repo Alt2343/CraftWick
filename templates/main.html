@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AROMA CANDLE | Магазин ароматических свечей</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Подключение Font Awesome для иконок (опционально, но улучшает вид) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Шапка сайта (Header) -->
+    <header class="header">
+        <div class="container header__container">
+            <div class="header__logo">
+                <a href="/">AROMA<span>CANDLE</span></a>
+            </div>
+
+            <!-- Навигация для ПК -->
+            <nav class="header__nav">
+                <ul class="header__menu">
+                    <li><a href="#" class="active">Главная</a></li>
+                    <li><a href="#">Каталог</a></li>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <!-- Иконки пользователя и корзины -->
+            <div class="header__actions">
+                <a href="#" class="header__icon" aria-label="Поиск">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="#" class="header__icon" aria-label="Профиль">
+                    <i class="far fa-user"></i>
+                </a>
+                <a href="#" class="header__icon" aria-label="Корзина">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">3</span>
+                </a>
+                <!-- Мобильное меню (бургер) - чистая HTML/CSS реализация -->
+                <div class="mobile-menu">
+                    <input type="checkbox" id="burger-checkbox" class="mobile-menu__checkbox">
+                    <label for="burger-checkbox" class="mobile-menu__btn">
+                        <span></span>
+                    </label>
+                    <div class="mobile-menu__container">
+                        <ul class="mobile-menu__list">
+                            <li><a href="#">Главная</a></li>
+                            <li><a href="#">Каталог</a></li>
+                            <li><a href="#">О нас</a></li>
+                            <li><a href="#">Доставка</a></li>
+                            <li><a href="#">Контакты</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Блок с категориями -->
+        <section class="categories">
+            <div class="container">
+                <h2 class="section-title">Категории свечей</h2>
+                <div class="categories__grid">
+                {% for category in categories%}
+                    <!-- Категория 1 -->
+                    <div class="category-card">
+                        <h3 class="category-card__title">{{ category.name }}</h3>
+                    </div>
+                {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Список товаров -->
+        <section class="products">
+            <div class="container">
+                <h2 class="section-title">Популярные свечи</h2>
+                <div class="products__grid">
+                {% for product in products%}
+                    <!-- Товар 1 -->
+                    <div class="product-card">
+                        <div class="product-card__badge">Хит</div>
+                        <div class="product-card__image">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% endif %}
+                        </div>
+                        <div class="product-card__info">
+                            <h3 class="product-card__title">{{ product.name }}</h3>
+                            <p class="product-card__desc">Расслабляющий аромат лаванды</p>
+                            <div class="product-card__price">{{ product.price }} ₽</div>
+                            <button class="product-card__btn">В корзину</button>
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал (Footer) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__col">
+                    <h4>AROMA CANDLE</h4>
+                    <p>Создаем атмосферу уюта с 2020 года. Только натуральные ароматы.</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Доставка и оплата</a></li>
+                        <li><a href="#">Возврат</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Каталог</h4>
+                    <ul>
+                        <li><a href="#">Древесные</a></li>
+                        <li><a href="#">Цветочные</a></li>
+                        <li><a href="#">Цитрусовые</a></li>
+                        <li><a href="#">Пряные</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Контакты</h4>
+                    <p>+7 (999) 123-45-67</p>
+                    <p>info@aromacandle.ru</p>
+                    <p>Москва, ул. Ароматная, 1</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2024 AROMA CANDLE. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
